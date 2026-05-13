@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | ONE!R</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-black flex items-center justify-center min-h-screen">
+    <div class="bg-zinc-900 p-10 rounded-3xl w-full max-w-md border border-white/10 text-white">
+        <h2 class="text-3xl font-black mb-8 uppercase italic">Secure Access</h2>
+        <form id="loginForm" class="space-y-4">
+            <input type="email" id="loginEmail" placeholder="Email" class="w-full p-4 bg-zinc-800 rounded-xl border-none text-white outline-white" required>
+            <input type="password" id="loginPassword" placeholder="Password" class="w-full p-4 bg-zinc-800 rounded-xl border-none text-white outline-white" required>
+            <button type="submit" class="w-full bg-white text-black font-bold py-4 rounded-xl hover:bg-gray-200 transition">Enter Classroom</button>
+        </form>
+    </div>
+    <script src="main.js"></script>
+    <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDNLZT48D69tkphvUQGr03aWYE2AGEBk8w",
+    authDomain: "oneir-658f2.firebaseapp.com",
+    projectId:"oneir-658f2",
+  storageBucket: "oneir-658f2.firebasestorage.app",
+  messagingSenderId: "460799057909",,
+    appId: ""1:460799057909:web:8419e60f496c47de2a0abc",
+  measurementId: "G-6N7HW083G6"
+};"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  window.login = function () {
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    signInWithEmailAndPassword(auth, email, password)
+      .then(() => {
+        localStorage.setItem("user", email);
+        window.location.href = "classroom.html";
+      })
+      .catch((error) => {
+        alert(error.message);
+      });
+  };
+</script>
+</body>
+</html>
